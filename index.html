@@ -178,8 +178,8 @@ function playGame(g){
   render(); $("watch").scrollIntoView({behavior:"smooth"});
 }
 function closeGame(){ $("watch").hidden = true; const f = $("player"); f.removeAttribute("srcdoc"); f.src = "about:blank"; }
-const SUPABASE_URL = "ISI_PROJECT_URL";
-const SUPABASE_KEY = "ISI_PUBLISHABLE_KEY";
+const SUPABASE_URL = "uccuyognyywjnyzpzbyr";
+const SUPABASE_KEY = "sb_publishable_JdqRD-r1nJJ-MCvFH5E3UA_aN6vxBfQ";
 async function db(query){
   const r = await fetch(`${SUPABASE_URL}/rest/v1/games?${query}`, {headers:{apikey:SUPABASE_KEY}});
   if (!r.ok) throw new Error(r.status);
@@ -195,7 +195,7 @@ async function showGame(g){
   f.srcdoc = row.html;
 }
 async function loadGames(){
-  if (SUPABASE_URL.startsWith("ISI")) return;
+  if (SUPABASE_URL.startsWith("uccuyognyywjnyzpzbyr")) return;
   try {
     const rows = await db("select=id,title,genre,description,url,cover,created_at");
     GAMES = rows.map(r => ({id:r.id, title:r.title, genre:r.genre, desc:r.description, url:r.url, img:r.cover, date:r.created_at}));
@@ -264,7 +264,7 @@ function drawAccount(){
     box.replaceChildren(); google.accounts.id.renderButton(box, {theme:"outline", shape:"pill"});
   } else box.replaceChildren(button("Masuk dengan Google", "", () => toast("Client ID Google belum siap")));
 }
-if (!GOOGLE_CLIENT_ID.startsWith("ISI")) {
+if (!GOOGLE_CLIENT_ID.startsWith("775085718373-3irtq6t9l31p0kvfss1646nhvl7aqi6v.apps.googleusercontent.com")) {
   const s = el("script"); s.src = "https://accounts.google.com/gsi/client";
   s.onload = () => {
     google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:res => {
