@@ -264,7 +264,7 @@ function drawAccount(){
     box.replaceChildren(); google.accounts.id.renderButton(box, {theme:"outline", shape:"pill"});
   } else box.replaceChildren(button("Masuk dengan Google", "", () => toast("Client ID Google belum siap")));
 }
-if (!GOOGLE_CLIENT_ID.startsWith("775085718373-3irtq6t9l31p0kvfss1646nhvl7aqi6v.apps.googleusercontent.com")) {
+if (!GOOGLE_CLIENT_ID.startsWith("ISI")) {
   const s = el("script"); s.src = "https://accounts.google.com/gsi/client";
   s.onload = () => {
     google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID, callback:res => {
